@@ -1,0 +1,21 @@
+{
+  "seed": 7,
+  "groups_requested": 32,
+  "groups_certified": 32,
+  "groups_rejected": 0,
+  "images_certified": 96,
+  "rejected": [],
+  "grammar_version": "packcheck-grammar-1",
+  "answer_distribution_originals": {
+    "none": 8,
+    "A": 8,
+    "B": 8,
+    "A+B": 8
+  },
+  "families": {
+    "basic_box": 24,
+    "basic_tag": 24,
+    "mirror_box": 24,
+    "mirror_tag": 24
+  }
+}

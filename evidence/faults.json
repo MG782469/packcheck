@@ -1,0 +1,917 @@
+{
+  "summary": {
+    "remove_item": {
+      "planted": 12,
+      "detected": 12
+    },
+    "add_item": {
+      "planted": 12,
+      "detected": 12
+    },
+    "identity_flip": {
+      "planted": 12,
+      "detected": 12
+    },
+    "ownership_flip": {
+      "planted": 12,
+      "detected": 12
+    },
+    "quantity_change": {
+      "planted": 12,
+      "detected": 12
+    },
+    "stale_answer": {
+      "planted": 12,
+      "detected": 12
+    },
+    "overlap": {
+      "planted": 12,
+      "detected": 12
+    },
+    "boundary_or_tag": {
+      "planted": 12,
+      "detected": 12
+    }
+  },
+  "rows": [
+    {
+      "fault": "remove_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14",
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "remove_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 12"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 12",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 14",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 8",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 12",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 8",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "add_item",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 10",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['B'] != claimed answer []"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['A', 'B'] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['A', 'B'] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "identity_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "ownership_flip",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "recovered shipment contents disagree with claimed contents",
+        "pixel answer [] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders",
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders",
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders",
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "quantity_change",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['A', 'B'] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer [] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer [] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['A', 'B'] != claimed answer ['B']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['B'] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['A', 'B'] != claimed answer []"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['B'] != claimed answer []"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['A', 'B'] != claimed answer ['A']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "pixel answer ['A'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "stale_answer",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "pixel answer [] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (1129,731): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (251,541): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (468,542): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (265,708): unrecognised or merged shape",
+        "item at (251,756): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (1070,732): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (405,729): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (1075,542): unrecognised or merged shape",
+        "item at (1135,560): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (294,732): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (1142,556): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (1072,731): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (920,530): unrecognised or merged shape",
+        "item at (980,548): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "overlap",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (543,530): unrecognised or merged shape",
+        "item at (570,566): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (435,905): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (815,542): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (285,899): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (1115,542): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (59,541): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 9 items, claimed 10"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (285,541): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (965,899): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (815,542): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 11 items, claimed 12"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_box",
+      "detected": true,
+      "reasons": [
+        "item at (585,905): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 15 items, claimed 16"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "basic_tag",
+      "detected": true,
+      "reasons": [
+        "item at (135,541): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 13 items, claimed 14"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_box",
+      "detected": true,
+      "reasons": [
+        "item at (285,905): unrecognised or merged shape",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8"
+      ]
+    },
+    {
+      "fault": "boundary_or_tag",
+      "family": "mirror_tag",
+      "detected": true,
+      "reasons": [
+        "item at (1115,732): unreadable owner tag ''",
+        "recovered shipment contents disagree with claimed contents",
+        "recovered 7 items, claimed 8"
+      ]
+    }
+  ],
+  "total_planted": 96,
+  "total_detected": 96
+}

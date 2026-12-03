@@ -1,0 +1,220 @@
+{
+  "reports": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "facts",
+      "settings": {
+        "max_output_tokens": 4096,
+        "temperature": "provider_default"
+      },
+      "attempted": 96,
+      "assessed": 96,
+      "service_failures": 0,
+      "status_counts": {
+        "completed": 96
+      },
+      "accuracy": 0.8125,
+      "by_family": {
+        "basic_box": {
+          "n": 24,
+          "correct": 20
+        },
+        "basic_tag": {
+          "n": 24,
+          "correct": 20
+        },
+        "mirror_box": {
+          "n": 24,
+          "correct": 21
+        },
+        "mirror_tag": {
+          "n": 24,
+          "correct": 17
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 32,
+          "correct": 26
+        },
+        "counterfactual": {
+          "n": 32,
+          "correct": 25
+        },
+        "invariant": {
+          "n": 32,
+          "correct": 27
+        }
+      },
+      "counterfactual_pairs": 32,
+      "counterfactual_both_correct": 19,
+      "counterfactual_same_answer": 5,
+      "invariant_pairs": 32,
+      "invariant_both_correct": 26
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "image",
+      "settings": {
+        "max_output_tokens": 4096,
+        "temperature": "provider_default"
+      },
+      "attempted": 96,
+      "assessed": 96,
+      "service_failures": 0,
+      "status_counts": {
+        "completed": 96
+      },
+      "accuracy": 0.2812,
+      "by_family": {
+        "basic_box": {
+          "n": 24,
+          "correct": 10
+        },
+        "basic_tag": {
+          "n": 24,
+          "correct": 4
+        },
+        "mirror_box": {
+          "n": 24,
+          "correct": 7
+        },
+        "mirror_tag": {
+          "n": 24,
+          "correct": 6
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 32,
+          "correct": 9
+        },
+        "counterfactual": {
+          "n": 32,
+          "correct": 7
+        },
+        "invariant": {
+          "n": 32,
+          "correct": 11
+        }
+      },
+      "counterfactual_pairs": 32,
+      "counterfactual_both_correct": 2,
+      "counterfactual_same_answer": 19,
+      "invariant_pairs": 32,
+      "invariant_both_correct": 4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "no_image",
+      "settings": {
+        "max_output_tokens": 4096,
+        "temperature": "provider_default"
+      },
+      "attempted": 96,
+      "assessed": 96,
+      "service_failures": 0,
+      "status_counts": {
+        "completed": 73,
+        "abstention": 23
+      },
+      "accuracy": 0.3125,
+      "by_family": {
+        "basic_box": {
+          "n": 24,
+          "correct": 7
+        },
+        "basic_tag": {
+          "n": 24,
+          "correct": 4
+        },
+        "mirror_box": {
+          "n": 24,
+          "correct": 9
+        },
+        "mirror_tag": {
+          "n": 24,
+          "correct": 10
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 32,
+          "correct": 7
+        },
+        "counterfactual": {
+          "n": 32,
+          "correct": 16
+        },
+        "invariant": {
+          "n": 32,
+          "correct": 7
+        }
+      },
+      "counterfactual_pairs": 32,
+      "counterfactual_both_correct": 0,
+      "counterfactual_same_answer": 19,
+      "invariant_pairs": 32,
+      "invariant_both_correct": 7
+    },
+    {
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "condition": "image",
+      "settings": {
+        "max_output_tokens": 16384,
+        "temperature": "provider_default"
+      },
+      "attempted": 37,
+      "assessed": 35,
+      "service_failures": 2,
+      "status_counts": {
+        "completed": 30,
+        "format_error": 5,
+        "http_error": 2
+      },
+      "accuracy": 0.7714,
+      "by_family": {
+        "basic_box": {
+          "n": 9,
+          "correct": 9
+        },
+        "basic_tag": {
+          "n": 9,
+          "correct": 9
+        },
+        "mirror_box": {
+          "n": 9,
+          "correct": 7
+        },
+        "mirror_tag": {
+          "n": 8,
+          "correct": 2
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 12,
+          "correct": 9
+        },
+        "counterfactual": {
+          "n": 12,
+          "correct": 9
+        },
+        "invariant": {
+          "n": 11,
+          "correct": 9
+        }
+      },
+      "counterfactual_pairs": 12,
+      "counterfactual_both_correct": 7,
+      "counterfactual_same_answer": 1,
+      "invariant_pairs": 11,
+      "invariant_both_correct": 8
+    }
+  ],
+  "note": "Pair metrics need both images assessed. A changed answer is not success unless both are correct."
+}
