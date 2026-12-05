@@ -32,15 +32,15 @@ class Difficulty:
     items_per_shipment: int = 6          # 4..8
     mirror_pairs: int = 1                # 1 or 2 chiral pairs (mirror families)
     rotate: bool = True                  # random 90-degree rotations of chiral parts
-    near_miss: str = "twin"              # "twin": mismatch uses the mirror twin; "other": any other SKU
+    near_miss: str = "twin"              # "twin": mirror twin; "other": any other SKU; "cross": never the twin
 
     def validate(self):
         if not 4 <= self.items_per_shipment <= G.MAX_ITEMS_PER_AREA:
             raise ValueError("items_per_shipment must be 4..8")
         if self.mirror_pairs not in (1, 2):
             raise ValueError("mirror_pairs must be 1 or 2")
-        if self.near_miss not in ("twin", "other"):
-            raise ValueError("near_miss must be 'twin' or 'other'")
+        if self.near_miss not in ("twin", "other", "cross"):
+            raise ValueError("near_miss must be 'twin', 'other' or 'cross'")
 
 
 @dataclass
@@ -110,6 +110,11 @@ def _near_miss(order, catalog, diff, rng):
     twin = G.CATALOG[x].get("twin")
     if diff.near_miss == "twin" and twin in catalog:
         y = twin
+    elif diff.near_miss == "cross":
+        pool = [s for s in catalog if s not in (x, twin)]
+        if not pool:
+            raise ValueError("near_miss='cross' needs a catalogue with a non-twin SKU (mirror_pairs=2)")
+        y = rng.choice(pool)
     else:
         y = rng.choice([s for s in catalog if s != x])
     inv[x] -= 1

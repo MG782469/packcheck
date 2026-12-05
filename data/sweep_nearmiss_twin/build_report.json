@@ -1,0 +1,22 @@
+{
+  "seed": 101,
+  "fixed_difficulty": {
+    "near_miss": "twin",
+    "mirror_pairs": 2
+  },
+  "groups_requested": 8,
+  "groups_certified": 8,
+  "groups_rejected": 0,
+  "images_certified": 24,
+  "rejected": [],
+  "grammar_version": "packcheck-grammar-1",
+  "answer_distribution_originals": {
+    "none": 2,
+    "A": 2,
+    "B": 2,
+    "A+B": 2
+  },
+  "families": {
+    "mirror_box": 24
+  }
+}

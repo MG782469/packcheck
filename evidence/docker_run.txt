@@ -1,0 +1,86 @@
+....................................................................     [100%]
+68 passed in 75.39s (0:01:15)
+{
+  "tasks": 96,
+  "hash_ok": 96,
+  "certified": 96,
+  "failures": []
+}
+{
+  "summary": {
+    "remove_item": {
+      "planted": 12,
+      "detected": 12
+    },
+    "add_item": {
+      "planted": 12,
+      "detected": 12
+    },
+    "identity_flip": {
+      "planted": 12,
+      "detected": 12
+    },
+    "ownership_flip": {
+      "planted": 12,
+      "detected": 12
+    },
+    "quantity_change": {
+      "planted": 12,
+      "detected": 12
+    },
+    "stale_answer": {
+      "planted": 12,
+      "detected": 12
+    },
+    "overlap": {
+      "planted": 12,
+      "detected": 12
+    },
+    "boundary_or_tag": {
+      "planted": 12,
+      "detected": 12
+    }
+  },
+  "total_planted": 96,
+  "total_detected": 96
+}
+            0.862,
+            1.0
+          ]
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 32,
+          "correct": 32,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        },
+        "counterfactual": {
+          "n": 32,
+          "correct": 32,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        },
+        "invariant": {
+          "n": 32,
+          "correct": 32,
+          "ci95": [
+            0.8928,
+            1.0
+          ]
+        }
+      },
+      "counterfactual_pairs": 32,
+      "counterfactual_both_correct": 32,
+      "counterfactual_same_answer": 0,
+      "invariant_pairs": 32,
+      "invariant_both_correct": 32
+    }
+  ],
+  "note": "Pair metrics need both images assessed. A changed answer is not success unless both are correct."
+}

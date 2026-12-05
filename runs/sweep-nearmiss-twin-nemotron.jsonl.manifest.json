@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "evaluation",
+    "created_utc": "2026-12-05T06:26:15+00:00",
+    "git_commit": "6ad2dadc49813b20c5f6c36245af33b8ea74fc02",
+    "git_dirty": true,
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "libraries": {
+      "numpy": "2.3.0",
+      "scipy": "1.17.1",
+      "Pillow": "11.2.1",
+      "pytest": "9.1.1",
+      "hypothesis": "6.170.28"
+    },
+    "command": [
+      "packcheck",
+      "evaluate",
+      "--dataset",
+      "data/sweep_nearmiss_twin",
+      "--provider",
+      "openrouter",
+      "--model",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "--condition",
+      "image",
+      "--max-output-tokens",
+      "16384",
+      "--retry-errors",
+      "--service-retries",
+      "1",
+      "--out",
+      "runs/sweep-nearmiss-twin-nemotron.jsonl"
+    ],
+    "config": {
+      "cmd": "evaluate",
+      "dataset": "data/sweep_nearmiss_twin",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "condition": "image",
+      "prompt_style": "standard",
+      "out": "runs/sweep-nearmiss-twin-nemotron.jsonl",
+      "tasks": null,
+      "families": null,
+      "max_requests": 1000000,
+      "max_output_tokens": 16384,
+      "timeout": 300,
+      "service_retries": 1,
+      "repeat_id": 0,
+      "retry_errors": true,
+      "dry_run": false,
+      "protocol": "packcheck-eval-1",
+      "planned_requests": 24
+    },
+    "dataset": {
+      "path": "data/sweep_nearmiss_twin",
+      "tasks_jsonl_sha256": "1e4698d4a4727c923d7537bf7ac44fc3b3fa3b46c7dd7b76eb1bcecd72b85893"
+    }
+  }
+]

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import threading
 import urllib.error
 import urllib.request
 
@@ -18,10 +19,11 @@ ENDPOINTS = {
     "openrouter": "https://openrouter.ai/api/v1/chat/completions",
     "mistral": "https://api.mistral.ai/v1/chat/completions",
 }
-CHAT_COMPAT = {"openrouter", "mistral"}
+CHAT_COMPAT = {"openrouter", "mistral", "mock"}   # mock: offline, see mock.py
 KEY_NAMES = {
     "openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "gemini": "GEMINI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY", "mistral": "MISTRAL_API_KEY",
+    "mock": None,   # offline mock provider: no key, no network
 }
 MODEL_LIST_URLS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
@@ -45,28 +47,59 @@ def endpoint_for(provider: str, model: str) -> str:
 
 
 def request_payload(provider, model, prompt, png, max_tokens):
+    """png: image bytes (PNG, or JPEG for degraded datasets - sniffed from the header)."""
     b64 = base64.b64encode(png).decode("ascii") if png is not None else None
+    mime = "image/jpeg" if png is not None and png[:2] == bytes([0xFF, 0xD8]) else "image/png"
     if provider == "openai":
-        content = [{"type": "input_image", "image_url": "data:image/png;base64," + b64, "detail": "high"}] if b64 else []
+        content = [{"type": "input_image", "image_url": f"data:{mime};base64," + b64, "detail": "high"}] if b64 else []
         content.append({"type": "input_text", "text": prompt})
         return {"model": model, "max_output_tokens": max_tokens, "store": False,
                 "input": [{"role": "user", "content": content}]}
     if provider in CHAT_COMPAT:
-        content = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}] if b64 else []
+        content = [{"type": "image_url", "image_url": {"url": f"data:{mime};base64," + b64}}] if b64 else []
         content.append({"type": "text", "text": prompt})
         return {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
     if provider == "gemini":
-        parts = [{"inline_data": {"mime_type": "image/png", "data": b64}}] if b64 else []
+        parts = [{"inline_data": {"mime_type": mime, "data": b64}}] if b64 else []
         parts.append({"text": prompt})
         # JSON mime type only removes markdown fences; the answer schema is still checked strictly.
         return {"contents": [{"role": "user", "parts": parts}],
                 "generationConfig": {"maxOutputTokens": max_tokens, "responseMimeType": "application/json"}}
-    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": b64}}] if b64 else []
+    content = [{"type": "image", "source": {"type": "base64", "media_type": mime, "data": b64}}] if b64 else []
     content.append({"type": "text", "text": prompt})
     return {"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": content}]}
 
 
 def call(provider, model, payload, api_key, timeout):
+    """POST with a hard wall-clock deadline.
+
+    urllib's timeout applies to each socket read, so a server that trickles bytes
+    can hold a request open far longer (observed: 75 min with timeout=300). The
+    request runs in a daemon thread; if the deadline passes we raise TimeoutError
+    and move on (the abandoned thread cannot block interpreter exit).
+    """
+    box = {}
+
+    def worker():
+        try:
+            box["result"] = _call_once(provider, model, payload, api_key, timeout)
+        except BaseException as exc:  # re-raised in the caller's thread
+            box["error"] = exc
+
+    t = threading.Thread(target=worker, daemon=True)
+    t.start()
+    t.join(timeout)
+    if t.is_alive():
+        raise TimeoutError(f"no complete response within {timeout:g}s (hard deadline)")
+    if "error" in box:
+        raise box["error"]
+    return box["result"]
+
+
+def _call_once(provider, model, payload, api_key, timeout):
+    if provider == "mock":
+        from . import mock
+        return mock.respond(model, payload, timeout)
     headers = {"Content-Type": "application/json"}
     if provider == "openai" or provider in CHAT_COMPAT:
         headers["Authorization"] = "Bearer " + api_key

@@ -35,7 +35,7 @@ There are four families: `basic_box`, `basic_tag`, `mirror_box`, `mirror_tag`.
 
 ```bash
 docker build -t packcheck .
-docker run --rm --network none packcheck     # tests + recertify sample + fault suite
+docker run --rm --network none packcheck     # tests + recertify sample + fault suite + offline mock evaluation
 ```
 
 Locally (Python 3.13):
@@ -43,7 +43,7 @@ Locally (Python 3.13):
 ```bash
 pip install -r requirements.txt
 python -m pytest -q tests
-python -m packcheck generate  --out data/new --groups 32 --seed 7
+python -m packcheck generate  --out data/new --groups 32 --seed 7 --workers 8   # parallel, byte-identical output
 python -m packcheck recertify --dataset data/sample
 python -m packcheck faults    --per-class 12 --seed 0
 ```
@@ -59,7 +59,7 @@ python -m packcheck evaluate --dataset data/sample --provider openrouter \
 python -m packcheck summarize runs/*.jsonl
 ```
 
-Use `--dry-run` to see the plan without making network calls. Runs can be resumed, and a completed answer is never re-rolled.
+Use `--dry-run` to see the plan without making network calls. Use `--provider mock --model mock-pixel` (or `mock-chaos`, `mock-429`, `mock-hang`, …) to run the whole pipeline offline with no key; see `packcheck/mock.py`. Every run writes `<out>.manifest.json` (git commit, library versions, dataset hash, settings; never keys), and every dataset gets a `manifest.json`. Runs can be resumed, and a completed answer is never re-rolled.
 
 ## Validation evidence (`evidence/`)
 
@@ -69,11 +69,24 @@ Use `--dry-run` to see the plan without making network calls. Runs can be resume
 | Answer balance (originals) | none 8 / A 8 / B 8 / A+B 8 |
 | Recertify (hash + pixels), Windows and Linux Docker | 96/96 |
 | Planted faults: remove, add, identity flip, ownership flip, quantity, stale answer, overlap, boundary/tag | 96/96 detected |
-| Unit tests | 38 passed |
+| Tests: unit, Hypothesis property tests, offline mock end-to-end + fault injection | 68 passed |
+| Offline evaluation with the mock provider (pixel-verifier answers), sample set | 96/96 correct, no network |
+| Parallel generation, 32 groups (seed 7), 12-core laptop | 31.4 s → 7.3 s with 8 workers (4.3×), byte-identical to `data/sample` |
+| Human check of labels: 7 raters, 24-task sheet (`evidence/human_baseline.json`) | most careful rater 24/24; every task solved by at least one person |
 
 ## Model findings (first pass)
 
-On images, gemini-3.5-flash-lite scores **28%**, no better than with no image at all (31%). From text facts it scores 81%. Nemotron-3.5 gets every basic task right (18/18) but only 2/8 on mirror_tag. See [`evidence/EVAL_FINDINGS.md`](evidence/EVAL_FINDINGS.md).
+When asked to report its counts first, flash-lite gets **all 54 of its wrong answers from miscounting, and none from bad logic**. A stronger thinking model (gemini-3.5-flash, all 96 tasks) is perfect on basic tasks (48/48) but only 22/48 on mirror tasks, and spends 14× more reasoning on them. On images, gemini-3.5-flash-lite scores **28%**, no better than with no image at all (31%). From text facts it scores 81%. Nemotron-3.5 (a reasoning VLM) gets basic tasks right 47/48 times, but only 18/48 once mirror-image parts appear. On those it thinks 8× longer and still fails. In a controlled sweep where only the decoy part changes, Nemotron scores **38% with a mirror-twin decoy vs 88% with a different-shape decoy** (same 16 task slots, non-overlapping 95% CIs), so the difficulty knob is causal. Denser scenes are harder too, and scan-like blur/noise/JPEG does not hurt basic tasks (48/48). **Human baseline:** seven people (six outside raters plus Sanskriti from our team) answered the same 24-task sheet. Pooled they score 68%: 81% on basic and 55% on mirror tasks, so mirror parts are hard for people too. But the most careful rater got **24/24**, confirming every label, while gemini-3.5-flash and Nemotron get 16/24 on those tasks (4/12 and 5/12 on mirror). See [`evidence/EVAL_FINDINGS.md`](evidence/EVAL_FINDINGS.md).
+
+## Extras
+
+| Command | What it gives |
+|---|---|
+| `generate --near-miss {twin,cross} --mirror-pairs 2 --items N` | controlled sweeps (`data/sweep_*`) |
+| `degrade --level light` | scan-like blur, noise and JPEG copy, re-certified (`data/sample_light`) |
+| `evaluate --prompt-style count_first` | the model also reports SKU counts, which splits perception errors from reasoning errors |
+| `human-sheet` / `human-score` | offline HTML answer sheet for human raters, and its grader |
+| `gallery` | HTML viewer of every task: true answer vs each model (`evidence/gallery.html`) |
 
 ## Docs
 

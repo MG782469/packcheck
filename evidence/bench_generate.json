@@ -1,0 +1,71 @@
+{
+  "groups": 32,
+  "seed": 7,
+  "repeats": 2,
+  "output_tree_sha256": "381249915f4fa4df5dc51731c3406deeba4ab89a6abeb405a37747edbfb6be2a",
+  "tasks_jsonl_sha256": "71a541d6a73b1ef408a2afe623a2c769c781d0199d81aa0eade4a8e8b581cd41",
+  "matches_data_sample": true,
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.3",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+  },
+  "results": [
+    {
+      "workers": 1,
+      "seconds": [
+        31.44,
+        32.03
+      ],
+      "best_seconds": 31.44,
+      "images": 96,
+      "identical_output": true,
+      "speedup_vs_first": 1.0
+    },
+    {
+      "workers": 2,
+      "seconds": [
+        16.51,
+        20.43
+      ],
+      "best_seconds": 16.51,
+      "images": 96,
+      "identical_output": true,
+      "speedup_vs_first": 1.9
+    },
+    {
+      "workers": 4,
+      "seconds": [
+        11.42,
+        9.47
+      ],
+      "best_seconds": 9.47,
+      "images": 96,
+      "identical_output": true,
+      "speedup_vs_first": 3.32
+    },
+    {
+      "workers": 8,
+      "seconds": [
+        7.32,
+        7.25
+      ],
+      "best_seconds": 7.25,
+      "images": 96,
+      "identical_output": true,
+      "speedup_vs_first": 4.34
+    },
+    {
+      "workers": 12,
+      "seconds": [
+        7.79,
+        8.0
+      ],
+      "best_seconds": 7.79,
+      "images": 96,
+      "identical_output": true,
+      "speedup_vs_first": 4.04
+    }
+  ]
+}

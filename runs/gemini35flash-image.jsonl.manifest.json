@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "evaluation",
+    "created_utc": "2026-12-05T11:39:20+00:00",
+    "git_commit": "6ad2dadc49813b20c5f6c36245af33b8ea74fc02",
+    "git_dirty": true,
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "libraries": {
+      "numpy": "2.3.0",
+      "scipy": "1.17.1",
+      "Pillow": "11.2.1",
+      "pytest": "9.1.1",
+      "hypothesis": "6.170.28"
+    },
+    "command": [
+      "packcheck",
+      "evaluate",
+      "--dataset",
+      "data/sample",
+      "--provider",
+      "gemini",
+      "--model",
+      "gemini-3.5-flash",
+      "--condition",
+      "image",
+      "--max-output-tokens",
+      "16384",
+      "--retry-errors",
+      "--service-retries",
+      "1",
+      "--max-requests",
+      "20",
+      "--out",
+      "runs/gemini35flash-image.jsonl"
+    ],
+    "config": {
+      "cmd": "evaluate",
+      "dataset": "data/sample",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "condition": "image",
+      "prompt_style": "standard",
+      "out": "runs/gemini35flash-image.jsonl",
+      "tasks": null,
+      "families": null,
+      "max_requests": 20,
+      "max_output_tokens": 16384,
+      "timeout": 300,
+      "service_retries": 1,
+      "repeat_id": 0,
+      "retry_errors": true,
+      "dry_run": false,
+      "protocol": "packcheck-eval-1",
+      "planned_requests": 20
+    },
+    "dataset": {
+      "path": "data/sample",
+      "tasks_jsonl_sha256": "71a541d6a73b1ef408a2afe623a2c769c781d0199d81aa0eade4a8e8b581cd41"
+    }
+  },
+  {
+    "kind": "evaluation",
+    "created_utc": "2026-12-05T11:54:20+00:00",
+    "git_commit": "6ad2dadc49813b20c5f6c36245af33b8ea74fc02",
+    "git_dirty": true,
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "libraries": {
+      "numpy": "2.3.0",
+      "scipy": "1.17.1",
+      "Pillow": "11.2.1",
+      "pytest": "9.1.1",
+      "hypothesis": "6.170.28"
+    },
+    "command": [
+      "packcheck",
+      "evaluate",
+      "--dataset",
+      "data/sample",
+      "--provider",
+      "gemini",
+      "--model",
+      "gemini-3.5-flash",
+      "--condition",
+      "image",
+      "--max-output-tokens",
+      "16384",
+      "--retry-errors",
+      "--service-retries",
+      "1",
+      "--max-requests",
+      "20",
+      "--out",
+      "runs/gemini35flash-image.jsonl"
+    ],
+    "config": {
+      "cmd": "evaluate",
+      "dataset": "data/sample",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "condition": "image",
+      "prompt_style": "standard",
+      "out": "runs/gemini35flash-image.jsonl",
+      "tasks": null,
+      "families": null,
+      "max_requests": 20,
+      "max_output_tokens": 16384,
+      "timeout": 300,
+      "service_retries": 1,
+      "repeat_id": 0,
+      "retry_errors": true,
+      "dry_run": false,
+      "protocol": "packcheck-eval-1",
+      "planned_requests": 13
+    },
+    "dataset": {
+      "path": "data/sample",
+      "tasks_jsonl_sha256": "71a541d6a73b1ef408a2afe623a2c769c781d0199d81aa0eade4a8e8b581cd41"
+    }
+  }
+]

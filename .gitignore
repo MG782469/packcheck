@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .env
 *.key
+demo/
+runs/demo.jsonl
+.hypothesis/

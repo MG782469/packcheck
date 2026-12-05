@@ -1,0 +1,86 @@
+{
+  "source": "sample",
+  "level": "light",
+  "scale": 0.85,
+  "blur": 0.7,
+  "noise": 5.0,
+  "jpeg": 60,
+  "seed": 0,
+  "images_in": 96,
+  "images_certified": 81,
+  "groups_dropped": [
+    "g0006",
+    "g0010",
+    "g0014",
+    "g0019",
+    "g0030"
+  ],
+  "rejections": [
+    {
+      "task_id": "g0006-co",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0006-in",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "card B slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0010-or",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "card B slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0010-co",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0010-in",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0014-in",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "order cards disagree with claimed orders",
+        "pixel answer ['B'] != claimed answer ['A', 'B']"
+      ]
+    },
+    {
+      "task_id": "g0019-or",
+      "reasons": [
+        "card A slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0019-co",
+      "reasons": [
+        "card B slot 3: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    },
+    {
+      "task_id": "g0030-or",
+      "reasons": [
+        "card B slot 2: unrecognised icon",
+        "order cards disagree with claimed orders"
+      ]
+    }
+  ]
+}
