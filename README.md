@@ -1,56 +1,105 @@
-# PackCheck — a certified Visual Task Factory
+# PackCheck
 
-Innodata AI Hackathon 2026, Track 2 (Visual Task Factory).
+**A certified Visual Task Factory: it generates warehouse images where every answer is proven, then shows exactly where AI vision breaks.**
 
-PackCheck generates warehouse dispatch images. Each image shows two shipment orders and a set of packed parts. The model must answer one question: **which shipments, A and/or B, exactly match their orders?** The hard parts are:
+Innodata AI Hackathon 2026 · Challenge 02: Visual Task Factory · **Team Innoverse**: Manas Girdhar (lead), Sanskriti
 
-- **Ownership binding.** The same global parts can be split differently between shipments, and the split changes the answer.
-- **Chirality.** Mirror-image parts (H/K, D/G) are different SKUs, but a rotated part keeps its SKU.
+---
 
-## What makes it a factory, not a dataset
+## The task in one picture
 
-| Piece | File |
+Each image shows two shipment orders and a set of packed parts. The model must answer one question:
+
+> **Which shipments, A and/or B, exactly match their orders?** (A, B, both, or neither)
+
+![Original vs counterfactual: same parts, same totals, different answer](docs/assets/counterfactual_pair.png)
+
+*Both images contain the same parts in the same totals. Two parts swap owners, and the correct answer flips from "neither" to "both". A model that only counts everything cannot tell them apart.*
+
+Three visual skills are tested:
+
+![Shipment boundaries, ownership tags, mirror-image parts](docs/assets/three_challenges.png)
+
+| Family | What decides the answer |
 |---|---|
-| Public grammar shared by renderer and verifier (layout, colours, catalogue) | `packcheck/grammar.py` |
-| Seeded generator, symbolic oracle, 3-variant groups | `packcheck/generator.py` |
-| Renderer (PIL, bundled DejaVu fonts) | `packcheck/render.py` |
-| Independent pixel verifier (numpy/scipy/PIL; never reads the generator) | `packcheck/verify.py` |
-| Certification gate, dataset builder, recertify | `packcheck/dataset.py` |
-| Planted-fault mutation suite (8 fault classes) | `packcheck/faults.py` |
-| Strict evaluator: image / facts / no_image conditions, pair metrics | `packcheck/evaluate.py` |
+| `basic_box` | which shipment area a part sits in |
+| `basic_tag` | the A/B tag under each part, not its position |
+| `mirror_box`, `mirror_tag` | the same, plus mirror-image parts (H/K, D/G) are **different** SKUs, while a rotated part keeps its SKU |
 
-The three variants in each group:
+## Key results
 
-- **original**: the scene as generated.
-- **counterfactual**: two parts swap shipments. The global inventory is identical, but the answer must change.
-- **invariant**: parts are re-placed and re-rotated. The answer must stay the same.
+| | Result |
+|---|---|
+| **Every label is proven** | 96/96 images certified by an independent pixel verifier; 96/96 planted faults caught |
+| **Seeing, not thinking, is the bottleneck** | gemini-3.5-flash-lite: 81% from text facts, 28% from the image, 31% with no image at all |
+| **Errors are perception errors** | asked to count first, every wrong answer comes from miscounting: flash-lite 54/54, Nemotron on mirror tasks 19/19. Zero logic errors |
+| **Mirror parts are a difficulty dial** | Nemotron 47/48 on basic vs 18/48 on mirror; gemini-3.5-flash 48/48 vs 22/48, with 8–14× more reasoning tokens |
+| **The dial is causal** | controlled sweep, only the decoy changes: **79% → 33%** (different shape vs mirror twin, 24 tasks each, 95% CIs do not overlap) |
+| **Density is not a dial** | controlled sweep at 4 / 6 / 8 items: 71% / 79% / 71%. We report this negative result |
+| **People vs models** | 7 people on the same 24 tasks: the most careful scored **24/24**; both models scored 16/24 |
 
-A model scores a pair only if it gets **both** images right.
+Full write-up: [`evidence/EVAL_FINDINGS.md`](evidence/EVAL_FINDINGS.md). Charts: [`evidence/charts/`](evidence/charts/).
 
-There are four families: `basic_box`, `basic_tag`, `mirror_box`, `mirror_tag`.
-- *box*: a part belongs to the shipment area it sits in.
-- *tag*: areas are neutral, and an A/B tag under each part decides ownership.
+<p align="center">
+  <img src="evidence/charts/perception_gap.png" width="32%" alt="Perception gap chart">
+  <img src="evidence/charts/mirror_knob.png" width="32%" alt="Mirror knob chart">
+  <img src="evidence/charts/nearmiss_knob.png" width="32%" alt="Near-miss sweep chart">
+</p>
 
-## Quick start (no API keys, no network)
+## Try it in 2 minutes (no API keys, no network)
 
 ```bash
 docker build -t packcheck .
-docker run --rm --network none packcheck     # tests + recertify sample + fault suite + offline mock evaluation
+docker run --rm --network none packcheck
 ```
 
-Locally (Python 3.13):
+This runs the tests, recertifies the sample dataset, runs the fault suite and does a full offline evaluation with a mock model. Expected: 68 tests pass, 96/96 recertified, 96/96 faults detected, mock evaluation 96/96.
+
+Without Docker (Python 3.13):
 
 ```bash
 pip install -r requirements.txt
 python -m pytest -q tests
-python -m packcheck generate  --out data/new --groups 32 --seed 7 --workers 8   # parallel, byte-identical output
+python -m packcheck generate  --out data/new --groups 32 --seed 7 --workers 8
 python -m packcheck recertify --dataset data/sample
 python -m packcheck faults    --per-class 12 --seed 0
 ```
 
-## Evaluating a model
+After cloning, open [`evidence/gallery.html`](evidence/gallery.html) in a browser to browse every task with its true answer and each model's answer.
 
-Keys are read only from environment variables (`GEMINI_API_KEY`, `OPENROUTER_API_KEY`, …).
+## How it works
+
+```mermaid
+flowchart LR
+    A[Seed + knobs] --> B[Generator<br/>scene + oracle answer]
+    B --> C[Renderer<br/>PNG]
+    C --> D[Pixel verifier<br/>answer from pixels only]
+    D --> E{Certification gate}
+    E -- all 3 images agree --> F[Certified dataset]
+    E -- any mismatch --> X[Group dropped]
+    F --> G[Evaluator<br/>image / facts / no image]
+    G --> H[Findings<br/>metrics, CIs, charts]
+```
+
+- **Generator** builds each scene symbolically and computes the answer with an oracle.
+- **Pixel verifier** reads the rendered PNG with classic image processing (numpy, scipy, PIL) and recovers the answer **without ever reading the generator**. If the two disagree on any image in a group, the whole group is dropped.
+- **Groups of three:** the *original*; a *counterfactual* where two parts swap shipments (same totals, the answer must change); an *invariant* where parts are moved and rotated (the answer must stay the same). A model scores a pair only if it gets **both** images right.
+- **Knobs:** family, items per shipment, number of mirror pairs, and the near-miss decoy (mirror twin or different shape). Same seed, same bytes.
+- **Fault suite** plants 8 kinds of errors (missing, extra, flipped identity, flipped owner, wrong quantity, stale answer, overlap, boundary/tag) to prove the verifier catches them.
+
+| Component | File |
+|---|---|
+| Shared grammar (layout, colours, catalogue) | [`packcheck/grammar.py`](packcheck/grammar.py) |
+| Generator, oracle, 3-variant groups | [`packcheck/generator.py`](packcheck/generator.py) |
+| Renderer | [`packcheck/render.py`](packcheck/render.py) |
+| Independent pixel verifier | [`packcheck/verify.py`](packcheck/verify.py) |
+| Certification gate, dataset builder | [`packcheck/dataset.py`](packcheck/dataset.py) |
+| Planted-fault suite | [`packcheck/faults.py`](packcheck/faults.py) |
+| Evaluator and metrics | [`packcheck/evaluate.py`](packcheck/evaluate.py) |
+
+## Evaluate a model
+
+Keys are read only from environment variables (`GEMINI_API_KEY`, `OPENROUTER_API_KEY`) and never written to run files or manifests.
 
 ```bash
 python -m packcheck evaluate --dataset data/sample --provider openrouter \
@@ -59,46 +108,59 @@ python -m packcheck evaluate --dataset data/sample --provider openrouter \
 python -m packcheck summarize runs/*.jsonl
 ```
 
-Use `--dry-run` to see the plan without making network calls. Use `--provider mock --model mock-pixel` (or `mock-chaos`, `mock-429`, `mock-hang`, …) to run the whole pipeline offline with no key; see `packcheck/mock.py`. Every run writes `<out>.manifest.json` (git commit, library versions, dataset hash, settings; never keys), and every dataset gets a `manifest.json`. Runs can be resumed, and a completed answer is never re-rolled.
+- `--dry-run` shows the plan without any network calls.
+- `--provider mock --model mock-pixel` runs the whole pipeline offline; `mock-chaos`, `mock-429` and `mock-hang` test failure handling.
+- `--condition facts` and `--condition no_image` give the text-only and blind baselines.
+- `--prompt-style count_first` makes the model report its counts, which separates perception errors from reasoning errors.
+- Runs are resumable, a completed answer is never re-rolled, and every run writes a manifest (git commit, library versions, dataset hash, settings).
 
-## Validation evidence (`evidence/`)
-
-| Check | Result |
-|---|---|
-| Sample dataset (seed 7): 32 groups × 3 variants | 96/96 images certified, 0 groups rejected |
-| Answer balance (originals) | none 8 / A 8 / B 8 / A+B 8 |
-| Recertify (hash + pixels), Windows and Linux Docker | 96/96 |
-| Planted faults: remove, add, identity flip, ownership flip, quantity, stale answer, overlap, boundary/tag | 96/96 detected |
-| Tests: unit, Hypothesis property tests, offline mock end-to-end + fault injection | 68 passed |
-| Offline evaluation with the mock provider (pixel-verifier answers), sample set | 96/96 correct, no network |
-| Parallel generation, 32 groups (seed 7), 12-core laptop | 31.4 s → 7.3 s with 8 workers (4.3×), byte-identical to `data/sample` |
-| Human check of labels: 7 raters, 24-task sheet (`evidence/human_baseline.json`) | most careful rater 24/24; every task solved by at least one person |
-
-## Model findings (first pass)
-
-When asked to report its counts first, flash-lite gets **all 54 of its wrong answers from miscounting, and none from bad logic**; Nemotron on mirror tasks shows the same split (19 of 19 wrong answers are miscounts). A stronger thinking model (gemini-3.5-flash, all 96 tasks) is perfect on basic tasks (48/48) but only 22/48 on mirror tasks, and spends 14× more reasoning on them. On images, gemini-3.5-flash-lite scores **28%**, no better than with no image at all (31%). From text facts it scores 81%. Nemotron-3.5 (a reasoning VLM) gets basic tasks right 47/48 times, but only 18/48 once mirror-image parts appear. On those it thinks 8× longer and still fails. In a controlled sweep where only the decoy part changes, Nemotron scores **33% with a mirror-twin decoy vs 79% with a different-shape decoy** (same 24 task slots, non-overlapping 95% CIs), so the decoy knob is causal. Item count alone barely matters in a controlled sweep (71% / 79% / 71% at 4 / 6 / 8 items), and scan-like blur/noise/JPEG does not hurt basic tasks (48/48). **Human baseline:** seven people (six outside raters plus Sanskriti from our team) answered the same 24-task sheet. Pooled they score 68%: 81% on basic and 55% on mirror tasks, so mirror parts are hard for people too. But the most careful rater got **24/24**, confirming every label, while gemini-3.5-flash and Nemotron get 16/24 on those tasks (4/12 and 5/12 on mirror). See [`evidence/EVAL_FINDINGS.md`](evidence/EVAL_FINDINGS.md).
-
-## Extras
+More commands:
 
 | Command | What it gives |
 |---|---|
 | `generate --near-miss {twin,cross} --mirror-pairs 2 --items N` | controlled sweeps (`data/sweep_*`) |
-| `degrade --level light` | scan-like blur, noise and JPEG copy, re-certified (`data/sample_light`) |
-| `evaluate --prompt-style count_first` | the model also reports SKU counts, which splits perception errors from reasoning errors |
-| `human-sheet` / `human-score` | offline HTML answer sheet for human raters, and its grader |
-| `gallery` | HTML viewer of every task: true answer vs each model (`evidence/gallery.html`) |
+| `degrade --level light` | scan-like blur, noise and JPEG copy, re-certified |
+| `human-sheet` / `human-score` | offline answer sheet for people, and its grader |
+| `gallery` | HTML viewer of every task vs each model |
 
-## Docs
+## Validation evidence
 
-- [`docs/TECHNICAL.md`](docs/TECHNICAL.md): design, variation strategy, protocol, assumptions, prior art
+| Check | Result |
+|---|---|
+| Sample dataset (seed 7), 32 groups × 3 variants | 96/96 certified, 0 groups rejected |
+| Answer balance (originals) | neither 8 / A 8 / B 8 / both 8 |
+| Recertify (hash + pixels), Windows and Linux Docker | 96/96 |
+| Planted faults, 8 classes | 96/96 detected |
+| Tests: unit, Hypothesis property tests, offline end-to-end with fault injection | 68 passed |
+| Offline mock evaluation | 96/96 correct, no network |
+| Parallel generation, 8 workers | 31.4 s → 7.3 s (4.3×), byte-identical output |
+| Human check, 7 people on a 24-task sheet | most careful rater 24/24; every task solved by at least one person |
+
+All raw model responses are in [`runs/`](runs/), human answer sheets in [`human/answers/`](human/answers/).
+
+## Limitations
+
+- Synthetic, flat 2D scenes: no photos, occlusion or perspective. This is deliberate, so every label can be certified.
+- Free-tier models only, one run each, default temperature.
+- Small human baseline: 7 people on one 24-task sheet. Three rushed sheets were excluded and are kept in `human/answers/excluded/`.
+- 2 of 48 Nemotron count-first tasks hit repeated rate limits and are left out.
+
+## Documentation
+
+- [`docs/TECHNICAL.md`](docs/TECHNICAL.md): design, variation strategy, evaluation protocol, assumptions
 - [`docs/VALIDATION.md`](docs/VALIDATION.md): all validation evidence and how to reproduce it
+- [`evidence/EVAL_FINDINGS.md`](evidence/EVAL_FINDINGS.md): model results, sweeps, human baseline
 
-## Prior art (credited, not claimed as new)
+## Prior art
+
+Credited, not claimed as new:
 
 - Innodata's own seed-driven visual-logic generator, which includes a "chirality trap".
-- NEEDLEPOINT (another Track 2 entry with a pixel verifier and planted faults).
+- NEEDLEPOINT, another Track 2 entry with a pixel verifier and planted faults.
 - Counterfactual and invariant pairs come from the robustness-evaluation literature.
 
-What PackCheck adds is the combination: ownership-binding counterfactuals with identical global inventory, chirality as a calibrated hardness lever, and an independent verifier gate on every image.
+What PackCheck adds is the combination: ownership-binding counterfactuals with identical global inventory, chirality as a calibrated difficulty dial with a causal test, and an independent verifier gate on every image.
+
+---
 
 Fonts: DejaVu (see `packcheck/fonts/LICENSE_DEJAVU`).
