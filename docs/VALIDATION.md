@@ -107,15 +107,17 @@ See `evidence/EVAL_FINDINGS.md` and `evidence/eval_summary.json`. Raw responses 
 | nemotron-3.5-super-vl (16k) | image | 67.7% | 18/32 (basic 47/48, mirror 18/48) |
 | gemini-3.5-flash | image | 72.9% [0.63–0.81] | 19/32 (basic 48/48, mirror 22/48) |
 | gemini-3.5-flash-lite | image, **count-first** | 43.8% | all 54 errors are miscounts; 0 are logic errors |
+| nemotron (mirror tasks only) | image, **count-first** | 15/46 (33%) | all 19 wrong answers are miscounts; 0 are logic errors |
 | nemotron (scan-like images, basic only) | image | 48/48 | robust to light degradation |
-| nemotron, controlled sweep: mirror-twin decoy | image | 6/16 on shared slots (8/24 all) | 0/8 |
-| nemotron, controlled sweep: different-shape decoy | image | 14/16 (16 of 24 run so far) | 4/5 |
+| nemotron, controlled sweep: mirror-twin decoy | image | 8/24 (33%) [0.18–0.53] | 0/8 |
+| nemotron, controlled sweep: different-shape decoy | image | 19/24 (79%) [0.60–0.91] | 5/8 |
+| nemotron, controlled sweep: 4 / 8 items (different-shape decoy) | image | 17/24 (71%) / 17/24 (71%) | 3/8 / 5/8 |
 
 **Human baseline (same 24-task sheet).** Seven people answered the offline sheet: six outside raters and Sanskriti from our team. Pooled they score **114/168 (68%)**, basic 68/84 vs mirror 46/84. The most careful rater got **24/24**, so every certified label was confirmed by an independent person, and every task was answered correctly by at least one person. On those 24 tasks gemini-3.5-flash and Nemotron each score 16/24 (mirror 4/12 and 5/12). Three rushed sheets (median 0.5–1 s per image) are excluded and kept in `human/answers/excluded/`. Details: `evidence/EVAL_FINDINGS.md`, scores in `evidence/human_baseline.json`.
 
 The **facts vs image** gap shows the difficulty is visual. Reasoning from the same facts as text succeeds.
 
-The difficulty knobs work as designed. In the **controlled sweep** (same seed, family, density and chiral pairs; only the decoy differs), Nemotron scores **38% with a mirror-twin decoy vs 88% with a different-shape decoy** on the same 16 task slots, with non-overlapping 95% CIs. Observationally on the main sample, a mirror-twin swap scores 29% vs 78% for a different-shape swap, and accuracy falls with item count: 81% at 4 items, 63% at 6, 57% at 8. Details are in `evidence/EVAL_FINDINGS.md`.
+The decoy knob is causal. In the **controlled sweep** (same seed, family, density and chiral pairs; only the decoy differs), Nemotron scores **33% with a mirror-twin decoy vs 79% with a different-shape decoy** on the same 24 task slots, with non-overlapping 95% CIs. Item count is not: holding the decoy fixed, 4, 6 and 8 items score 71%, 79% and 71% (overlapping CIs). The observational fall with item count (81% → 63% → 57%) was confounded with twin swaps. Details are in `evidence/EVAL_FINDINGS.md`.
 
 ## 6. Failure cases (models)
 

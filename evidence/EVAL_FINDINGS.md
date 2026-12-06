@@ -26,7 +26,7 @@
 | **Kind of mismatch** (mirror families; classified from the actual scene) | a different-shape part swapped in | 7 / 9 (78%) |
 | | **its mirror twin swapped in** | **7 / 24 (29%)** |
 | | both shipments match (no swap at all) | **2 / 10 (20%)** |
-| **Items per shipment** (all families) | 4 | 29 / 36 (81%) |
+| **Items per shipment** (all families; confounded, see the controlled sweep below) | 4 | 29 / 36 (81%) |
 | | 6 | 19 / 30 (63%) |
 | | 8 | 17 / 30 (57%) |
 
@@ -36,19 +36,29 @@ The knob table above is observational. To test the near-miss knob causally we bu
 
 | | Mirror-twin decoy | Different-shape decoy |
 |---|---|---|
-| **Same 16 task slots** (assessed in both runs) | **6 / 16 (38%)**, 95% CI 0.18–0.61 | **14 / 16 (88%)**, 95% CI 0.64–0.97 |
-| All assessed | 8 / 24 (33%), CI 0.18–0.53 | 14 / 16 (88%), CI 0.64–0.97 |
-| Counterfactual pairs, both correct | **0 / 8** | 4 / 5 |
-| True answer `["A","B"]` (nothing swapped at all) | **0 / 4** | 2 / 2 |
-| Median output tokens | 6,667 | 7,876 |
+| **All 24 task slots** (same seed, both runs complete) | **8 / 24 (33%)**, 95% CI 0.18–0.53 | **19 / 24 (79%)**, 95% CI 0.60–0.91 |
+| Counterfactual pairs, both correct | **0 / 8** | 5 / 8 |
+| True answer `["A","B"]` (nothing swapped at all) | **0 / 4** | 2 / 4 |
+| Median output tokens | 6,667 | 7,389 |
 
 What it shows:
 
-- **The near-miss knob is causal.** Holding everything else fixed, swapping in the mirror twin cuts accuracy from 88% to 38%, and the confidence intervals do not overlap.
+- **The near-miss knob is causal.** Holding everything else fixed, swapping in the mirror twin cuts accuracy from 79% to 33% on the same 24 task slots, and the confidence intervals do not overlap.
 - With twin decoys Nemotron **never** gets a counterfactual pair fully right (0/8).
 - Twins confuse it even when nothing is swapped: when both shipments match, it is right 0 times in 4. Their mere presence makes it report mismatches.
-- It is not spending less effort on the twin set (median 6.7k vs 7.9k tokens); it reads the twins wrong.
-- Caveat: the different-shape run covers 16 of 24 tasks so far (free-tier quota); the remaining 8 are queued. The table compares the 16 task slots both runs share.
+- It is not spending less effort on the twin set (median 6.7k vs 7.4k tokens); it reads the twins wrong.
+
+## Controlled sweep: items per shipment (Nemotron)
+
+Same seed (101), family (`mirror_box`), chiral pairs (2) and **different-shape** decoy; only the number of items per shipment changes (`data/sweep_items_4`, `data/sweep_nearmiss_cross` for 6, `data/sweep_items_8`). Raw logs: `runs/sweep-items{4,8}-nemotron.jsonl`.
+
+| Items per shipment | Correct | 95% CI | Counterfactual pairs both correct |
+|---|---|---|---|
+| 4 | 17 / 24 (71%) | 0.51–0.85 | 3 / 8 |
+| 6 | 19 / 24 (79%) | 0.60–0.91 | 5 / 8 |
+| 8 | 17 / 24 (71%) | 0.51–0.85 | 5 / 8 |
+
+What it shows: **density alone barely moves accuracy** once everything else is held fixed; the intervals overlap almost completely. The observational 81% → 63% → 57% trend in the knob table above was confounded: denser scenes in the main sample also had more mirror-twin swaps. The decoy type is the real dial.
 
 **Cost of the mirror tasks:**
 
@@ -59,13 +69,13 @@ What it shows:
 
 ## What this shows
 
-1. **Perception, not reasoning, is the bottleneck.** Flash-lite reasons well from text facts (81%). From the image it scores 28%, no better than with no image at all (31%). In 19 of 32 counterfactual pairs it gave the same answer to both images, even though the correct answers differ.
+1. **Perception, not reasoning, is the bottleneck.** Flash-lite reasons well from text facts (81%). From the image it scores 28%, no better than with no image at all (31%). In 19 of 32 counterfactual pairs it gave the same answer to both images, even though the correct answers differ. With the count-first prompt, every wrong answer traces to wrong counts and none to bad logic, for flash-lite (54 of 54) and for Nemotron on mirror tasks (19 of 19).
 2. **Mirror identity is the main difficulty knob.** Nemotron gets basic tasks right 47/48 times (98%). With mirror parts it drops to 18/48 (38%).
-3. **The factory's knobs move difficulty in the predicted direction:**
-   - A mirror-twin swap is much harder than a different-shape swap (29% vs 78%). Even when *both* shipments match, Nemotron is right only 2 times in 10: it misreads twins and reports mismatches that aren't there.
-   - More items per shipment is harder (81% → 63% → 57%).
+3. **The decoy type is the difficulty dial; density is not:**
+   - A mirror-twin swap is much harder than a different-shape swap: 33% vs 79% in the controlled sweep (29% vs 78% observationally). Even when *both* shipments match, Nemotron is right only 2 times in 10: it misreads twins and reports mismatches that aren't there.
+   - Item count looked like a knob observationally (81% → 63% → 57%), but the controlled sweep shows it barely matters on its own (71% / 79% / 71%). We report this as a negative result rather than drop it.
 
-   So the generator can be dialled to a target difficulty.
+   So the generator can be dialled to a target difficulty through the decoy, and we know which knob does not work.
 4. **Mirror tasks make a reasoning model think about 8× longer and still fail.** All 6 of Nemotron's format errors are mirror tasks. In each one it used the full 16,384-token budget (`stop_reason=length`) and returned no answer.
 5. **"Match" bias in the small model.** `[]` ("neither shipment matches") is the most common true answer (35/96). Flash-lite said `[]` only 2/96 times. Nemotron said it 32/96 times, close to the true rate, so this bias belongs to the small model, not to the task.
 6. **Pair metrics expose guessing.** Flash-lite's 28% per-image accuracy falls to 6% (2/32) when both images of a counterfactual pair must be correct. Nemotron keeps 18/32.
@@ -137,6 +147,22 @@ How the counts go wrong, per shipment:
 - The model usually counts *how many* parts a shipment has correctly. It fails at *which* SKU each part is (mirror twins) and *who owns* it (tags).
 - Asking for counts also removes the "match" bias: `[]` is now answered 29 times, against 2 with the standard prompt.
 
+### Same test on a reasoning model: Nemotron, mirror tasks
+
+Model: nemotron-3.5-super-vl, image condition, count-first, the 48 mirror tasks (`runs/nemotron-image-countfirst.jsonl`). 46 of 48 were assessed; 2 hit repeated HTTP 429 on the free tier and are left out.
+
+| | Result |
+|---|---|
+| Accuracy | 15 / 46 (33%), 95% CI 0.21–0.47 (standard prompt on the same 46: 17 / 46, 37%) |
+| Answered at all | 34 / 46 (12 used the full 16,384-token budget and returned nothing) |
+| Answers that follow logically from the model's *own* counts | **34 / 34** |
+| Counts exactly right | **4 / 34** |
+| Wrong answers | 19 |
+| …of which the counts were wrong (**perception**) | **19** |
+| …of which the counts were right but the answer was wrong (**reasoning**) | **0** |
+
+**What it means:** the stronger reasoning model fails the same way as flash-lite. Its logic is always consistent with what it thinks it sees; what it sees is wrong. Asking it to count first does not help on mirror tasks (33% vs 37%).
+
 ## Human baseline: 7 people, the same 24 tasks
 
 `human-sheet` builds one offline HTML sheet with 24 certified tasks (one per group, 6 per family, no answers inside). Each person answers on their own phone or laptop and sends back a JSON file; `human-score` checks every image hash and grades it. Answer files: `human/answers/`. Scores: `evidence/human_baseline.json`.
@@ -180,7 +206,7 @@ What it shows:
 ## Caveats
 
 - Free-tier models only, one run each, at the provider's default temperature. gemini-3.5-flash needed several days of its 20-requests-per-day free quota to cover all 96 tasks.
-- The knob comparisons above are observational, with 9–36 tasks per cell. The `near_miss` setting alone is not a clean label: with only one chiral pair, "other" can only be the twin. We therefore classify each scene by its actual swap, and we built **controlled sweeps** that hold every other knob fixed (`data/sweep_*`, see `docs/VALIDATION.md`). The twin-vs-different-shape sweep is reported above; the item-count sweeps (`sweep_items_4/8`) and Nemotron count-first on mirror tasks are queued for the next free-tier quota window.
+- The knob comparisons above are observational, with 9–36 tasks per cell. The `near_miss` setting alone is not a clean label: with only one chiral pair, "other" can only be the twin. We therefore classify each scene by its actual swap, and we built **controlled sweeps** that hold every other knob fixed (`data/sweep_*`, see `docs/VALIDATION.md`). Both controlled sweeps are reported above and are complete (24 tasks each). Nemotron count-first is assessed on 46 of 48 mirror tasks (2 repeated HTTP 429).
 - One Nemotron request (`g0023-co`) was re-run after a stalled connection. Only the final answer counts; the stall itself was a service failure, not a model answer.
 - The human baseline is small: 7 people, 24 tasks each, no time limit, unpaid, on their own devices (R3 counted on a second attempt, see above). Treat it as a sanity check on solvability and difficulty, not a precise human score.
 - Paid frontier models (GPT, Claude, Gemini Pro) have not been tested. The adapters for them are ready (one command each).

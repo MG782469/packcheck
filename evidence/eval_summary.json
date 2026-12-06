@@ -452,20 +452,75 @@
         "temperature": "provider_default"
       },
       "attempted": 48,
-      "assessed": 0,
-      "service_failures": 48,
+      "assessed": 46,
+      "service_failures": 2,
       "status_counts": {
-        "http_error": 48
+        "completed": 34,
+        "format_error": 12,
+        "http_error": 2
       },
-      "accuracy": null,
-      "accuracy_ci95": null,
-      "by_family": {},
-      "by_variant": {},
-      "counterfactual_pairs": 0,
-      "counterfactual_both_correct": 0,
-      "counterfactual_same_answer": 0,
-      "invariant_pairs": 0,
-      "invariant_both_correct": 0
+      "accuracy": 0.3261,
+      "accuracy_ci95": [
+        0.2087,
+        0.4703
+      ],
+      "by_family": {
+        "mirror_box": {
+          "n": 24,
+          "correct": 9,
+          "ci95": [
+            0.2116,
+            0.5729
+          ]
+        },
+        "mirror_tag": {
+          "n": 22,
+          "correct": 6,
+          "ci95": [
+            0.1315,
+            0.4815
+          ]
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 16,
+          "correct": 4,
+          "ci95": [
+            0.1018,
+            0.495
+          ]
+        },
+        "counterfactual": {
+          "n": 15,
+          "correct": 6,
+          "ci95": [
+            0.1982,
+            0.6425
+          ]
+        },
+        "invariant": {
+          "n": 15,
+          "correct": 5,
+          "ci95": [
+            0.1518,
+            0.5829
+          ]
+        }
+      },
+      "counterfactual_pairs": 15,
+      "counterfactual_both_correct": 3,
+      "counterfactual_same_answer": 3,
+      "invariant_pairs": 15,
+      "invariant_both_correct": 4,
+      "count_first": {
+        "inventory_exact": 4,
+        "self_consistent": 34,
+        "n": 46,
+        "wrong_answers": 31,
+        "wrong_due_to_perception": 31,
+        "wrong_with_correct_counts": 0
+      }
     },
     {
       "run_file": "nemotron-image-light.jsonl",
@@ -634,20 +689,57 @@
         "temperature": "provider_default"
       },
       "attempted": 24,
-      "assessed": 0,
-      "service_failures": 24,
+      "assessed": 24,
+      "service_failures": 0,
       "status_counts": {
-        "http_error": 24
+        "completed": 24
       },
-      "accuracy": null,
-      "accuracy_ci95": null,
-      "by_family": {},
-      "by_variant": {},
-      "counterfactual_pairs": 0,
-      "counterfactual_both_correct": 0,
-      "counterfactual_same_answer": 0,
-      "invariant_pairs": 0,
-      "invariant_both_correct": 0
+      "accuracy": 0.7083,
+      "accuracy_ci95": [
+        0.5083,
+        0.8509
+      ],
+      "by_family": {
+        "mirror_box": {
+          "n": 24,
+          "correct": 17,
+          "ci95": [
+            0.5083,
+            0.8509
+          ]
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 8,
+          "correct": 7,
+          "ci95": [
+            0.5291,
+            0.9776
+          ]
+        },
+        "counterfactual": {
+          "n": 8,
+          "correct": 4,
+          "ci95": [
+            0.2152,
+            0.7848
+          ]
+        },
+        "invariant": {
+          "n": 8,
+          "correct": 6,
+          "ci95": [
+            0.4093,
+            0.9285
+          ]
+        }
+      },
+      "counterfactual_pairs": 8,
+      "counterfactual_both_correct": 3,
+      "counterfactual_same_answer": 4,
+      "invariant_pairs": 8,
+      "invariant_both_correct": 6
     },
     {
       "run_file": "sweep-items8-nemotron.jsonl",
@@ -659,20 +751,57 @@
         "temperature": "provider_default"
       },
       "attempted": 24,
-      "assessed": 0,
-      "service_failures": 24,
+      "assessed": 24,
+      "service_failures": 0,
       "status_counts": {
-        "http_error": 24
+        "completed": 24
       },
-      "accuracy": null,
-      "accuracy_ci95": null,
-      "by_family": {},
-      "by_variant": {},
-      "counterfactual_pairs": 0,
-      "counterfactual_both_correct": 0,
+      "accuracy": 0.7083,
+      "accuracy_ci95": [
+        0.5083,
+        0.8509
+      ],
+      "by_family": {
+        "mirror_box": {
+          "n": 24,
+          "correct": 17,
+          "ci95": [
+            0.5083,
+            0.8509
+          ]
+        }
+      },
+      "by_variant": {
+        "original": {
+          "n": 8,
+          "correct": 8,
+          "ci95": [
+            0.6756,
+            1.0
+          ]
+        },
+        "counterfactual": {
+          "n": 8,
+          "correct": 5,
+          "ci95": [
+            0.3057,
+            0.8632
+          ]
+        },
+        "invariant": {
+          "n": 8,
+          "correct": 4,
+          "ci95": [
+            0.2152,
+            0.7848
+          ]
+        }
+      },
+      "counterfactual_pairs": 8,
+      "counterfactual_both_correct": 5,
       "counterfactual_same_answer": 0,
-      "invariant_pairs": 0,
-      "invariant_both_correct": 0
+      "invariant_pairs": 8,
+      "invariant_both_correct": 4
     },
     {
       "run_file": "sweep-nearmiss-cross-nemotron.jsonl",
@@ -684,58 +813,57 @@
         "temperature": "provider_default"
       },
       "attempted": 24,
-      "assessed": 16,
-      "service_failures": 8,
+      "assessed": 24,
+      "service_failures": 0,
       "status_counts": {
-        "completed": 16,
-        "http_error": 8
+        "completed": 24
       },
-      "accuracy": 0.875,
+      "accuracy": 0.7917,
       "accuracy_ci95": [
-        0.6398,
-        0.965
+        0.5953,
+        0.9076
       ],
       "by_family": {
         "mirror_box": {
-          "n": 16,
-          "correct": 14,
+          "n": 24,
+          "correct": 19,
           "ci95": [
-            0.6398,
-            0.965
+            0.5953,
+            0.9076
           ]
         }
       },
       "by_variant": {
         "original": {
-          "n": 6,
-          "correct": 5,
+          "n": 8,
+          "correct": 6,
           "ci95": [
-            0.4365,
-            0.9699
+            0.4093,
+            0.9285
           ]
         },
         "counterfactual": {
-          "n": 5,
-          "correct": 4,
+          "n": 8,
+          "correct": 6,
           "ci95": [
-            0.3755,
-            0.9638
+            0.4093,
+            0.9285
           ]
         },
         "invariant": {
-          "n": 5,
-          "correct": 5,
+          "n": 8,
+          "correct": 7,
           "ci95": [
-            0.5655,
-            1.0
+            0.5291,
+            0.9776
           ]
         }
       },
-      "counterfactual_pairs": 5,
-      "counterfactual_both_correct": 4,
+      "counterfactual_pairs": 8,
+      "counterfactual_both_correct": 5,
       "counterfactual_same_answer": 0,
-      "invariant_pairs": 5,
-      "invariant_both_correct": 5
+      "invariant_pairs": 8,
+      "invariant_both_correct": 6
     },
     {
       "run_file": "sweep-nearmiss-twin-nemotron.jsonl",
